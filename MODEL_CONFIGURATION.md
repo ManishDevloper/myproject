@@ -24,6 +24,12 @@ The directory must contain all three files:
 An operating-system environment variable named `MODEL_DIR`, if set, takes
 precedence over the `.env` value.
 
+The serialized models were saved with scikit-learn 1.6.1, so keep that version
+in the deployment environment. `requirements.txt` pins it, and `.python-version`
+selects Python 3.13 for Render deployments. If Render has a `PYTHON_VERSION`
+environment variable set, update it to a Python 3.13 release or remove it so
+Render uses `.python-version`.
+
 Install the required packages from the project directory:
 
 ```powershell
